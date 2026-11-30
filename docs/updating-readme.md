@@ -10,6 +10,7 @@ When asked to update the README, check each source below and update it to match.
    - `# Profiling` → **Profiling** section
 2. **Domain methods**: for each domain package (`leads`, `clients`, …), list the methods on `*Client` across all of its `.go` files. Add or remove usage examples in that domain's README section. Copy request and response struct names and fields from the same resource file.
 3. **New domain packages**: add a README section modeled on **Leads**.
+   - Whenever methods are added, also update [endpoints.md](endpoints.md).
 4. **Error sentinels**: `errors.go` → sentinel table in **Error Handling**.
 5. **Options**: `With*` funcs in `options.go` → table in **Configuration**.
 6. **CONTRIBUTING.md**:

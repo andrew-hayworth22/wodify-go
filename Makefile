@@ -6,6 +6,13 @@ lint-fix:
 	golangci-lint run --fix
 
 # Tests
+check:
+	@unformatted="$$(gofmt -l .)"; if [ -n "$$unformatted" ]; then echo "gofmt needed:"; echo "$$unformatted"; exit 1; fi
+	@golangci-lint run
+	@out="$$(go test ./... 2>&1)"; status=$$?; echo "$$out" | grep -v -e '\[no test files\]' -e '^ok ' || true; exit $$status
+	@go build ./...
+	@echo "check passed"
+
 test:
 	go test ./... -cover
 

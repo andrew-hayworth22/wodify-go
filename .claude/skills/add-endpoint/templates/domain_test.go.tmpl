@@ -1,0 +1,45 @@
+// Full scaffold for <domain>/<domain>_test.go in a NEW domain package.
+// Add one fixture block per resource at the top, and append cases from test_cases.go.tmpl.
+// Drop imports the cases don't use (errors is only needed for search query-error cases).
+package {{domain}}_test
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"testing"
+
+	"github.com/andrew-hayworth22/wodify-go"
+	"github.com/andrew-hayworth22/wodify-go/internal/testutil"
+	"github.com/andrew-hayworth22/wodify-go/{{domain}}"
+)
+
+func TestClient(t *testing.T) {
+	t.Parallel()
+
+	pagination := wodify.NewPaginationRequest(1, 10)
+
+	// Fixtures and inputs, one block per resource.
+	{{x}}ListFixture := testutil.MustReadJSONFixture(t, "testdata/{{x}}_list.json")
+
+	testCases := []struct {
+		name     string
+		endpoint *testutil.Endpoint
+		run      func(*testing.T, *{{domain}}.Client)
+	}{
+		// Cases from test_cases.go.tmpl.
+	}
+
+	for _, testCase := range testCases {
+		t.Run(testCase.name, func(t *testing.T) {
+			t.Parallel()
+			if testCase.endpoint == nil {
+				t.Fatal("no endpoint provided", testCase.name)
+			}
+			svr := testutil.NewWodifyClient(t, "test-key", 0, testCase.endpoint)
+			svc := {{domain}}.New(svr)
+			testCase.run(t, svc)
+		})
+	}
+}

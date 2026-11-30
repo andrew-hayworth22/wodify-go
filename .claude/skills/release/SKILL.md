@@ -20,7 +20,7 @@ git switch main && git fetch origin --tags
 git status --porcelain            # must be empty
 git rev-list HEAD...origin/main   # must be empty (in sync with origin)
 gh run list --branch main --limit 1 --json headSha,conclusion,workflowName  # CI green on HEAD
-make lint && make test
+make check
 ```
 
 ## 2. Pick the version
@@ -40,7 +40,7 @@ make lint && make test
 ## 3. Bump, commit, tag
 
 1. Set `const Version = "X.Y.Z"` (no `v`) in `internal/version/version.go`.
-2. `make test` (the version shows up in the User-Agent).
+2. `make check` (the version shows up in the User-Agent).
 3. Commit only that file: `git commit -m "incremented version to X.Y.Z" -- internal/version/version.go`
 4. Annotated tag: `git tag -a vX.Y.Z -m "vX.Y.Z"`
 

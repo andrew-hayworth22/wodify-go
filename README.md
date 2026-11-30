@@ -487,6 +487,9 @@ make customers-locations
 ## Testing
 
 ```sh
+# Run gofmt, lint, all tests and a full build; prints only failures
+make check
+
 # Run all tests
 make test
 
