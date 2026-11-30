@@ -3,7 +3,7 @@
 //
 // Usage:
 //
-//	export WODIFY_API_KEY=your_api_key
+//	cp .env.example .env  # then set WODIFY_API_KEY
 //	make utils-countries
 package main
 

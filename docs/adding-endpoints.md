@@ -33,7 +33,7 @@ Check the endpoint's path, parameters and response shape in the public API spec 
 3. **Search methods**: check `req.Query` for errors before calling the API, as `Search` in `leads/leads.go` does. The query builder rejects reserved characters.
 4. **Test**: add cases to `<domain>_test.go` and a fixture in `testdata/`. See [testing.md](testing.md).
 5. **Example**: add `examples/<domain>/<name>/main.go`.
-6. **Makefile**: add a `<domain>-<name>` target under `# Examples`.
+6. **Makefile**: add a `<domain>-<name>` target under `# Examples` that runs `$(RUN_EXAMPLE) ./examples/<domain>/<name>` (loads `.env`).
 7. **README**: follow [updating-readme.md](updating-readme.md).
 8. **Tracker**: mark the endpoint implemented in [endpoints.md](endpoints.md).
 9. **Verify**: `make check`.
