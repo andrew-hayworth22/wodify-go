@@ -1,0 +1,38 @@
+// Command {{domain}}/{{name}} demonstrates {{what it does}}
+// using the Wodify Go SDK.
+//
+// Usage:
+//
+//	export WODIFY_API_KEY=your_api_key
+//	make {{domain}}-{{make-name}}
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	wodify "github.com/andrew-hayworth22/wodify-go"
+	"github.com/andrew-hayworth22/wodify-go/{{domain}}"
+)
+
+func main() {
+	ctx := context.Background()
+
+	wc, err := wodify.New()
+	if err != nil {
+		log.Fatalf("failed to create wodify client: %v", err)
+	}
+
+	resp, err := wc.{{Domain}}.List{{X}}s(ctx, {{domain}}.New{{X}}ListRequest(
+		wodify.NewPaginationRequest(1, 10),
+		wodify.SortAscending({{domain}}.{{X}}FieldID),
+	))
+	if err != nil {
+		log.Fatalf("failed to fetch {{x}}s: %v", err)
+	}
+
+	for _, item := range resp.{{X}}s {
+		fmt.Printf("{{x}}: %+v\n", item)
+	}
+}

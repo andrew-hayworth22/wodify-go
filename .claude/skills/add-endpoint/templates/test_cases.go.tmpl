@@ -1,0 +1,72 @@
+// Test cases to append to the testCases slice in <domain>/<domain>_test.go.
+// For a new domain, copy the TestClient scaffold (table type, loop with t.Parallel,
+// testutil.NewWodifyClient(t, "test-key", 0, testCase.endpoint), <domain>.New(svr))
+// from leads/leads_test.go.
+
+// Fixtures and inputs (declare at the top of TestClient):
+{{x}}ListFixture := testutil.MustReadJSONFixture(t, "testdata/{{x}}_list.json")
+{{x}}Sort := wodify.SortDescending({{domain}}.{{X}}FieldID)
+{{x}}Query := {{domain}}.New{{X}}Query().Eq({{domain}}.{{X}}FieldID, 12)
+{{x}}ErrorQuery := {{domain}}.New{{X}}Query().Eq({{domain}}.{{X}}FieldID, "bad|value")
+
+// Cases:
+{
+	name: "list {{x}}s",
+	endpoint: testutil.NewEndpoint(t, http.MethodGet, "/{{path}}", http.StatusOK,
+		testutil.WithResponseBody({{x}}ListFixture),
+		testutil.WithExpectedRequestPagination(pagination),
+		testutil.WithExpectedRequestSort({{x}}Sort),
+	),
+	run: func(t *testing.T, svc *{{domain}}.Client) {
+		resp, err := svc.List{{X}}s(context.Background(), {{domain}}.New{{X}}ListRequest(pagination, {{x}}Sort))
+		if err != nil {
+			t.Fatalf("listing {{x}}s: %v", err)
+		}
+		respJSON, _ := json.Marshal(resp)
+		testutil.AssertJSONEqual(t, {{x}}ListFixture, respJSON)
+	},
+},
+{
+	name:     "list {{x}}s - error",
+	endpoint: testutil.NewEndpoint(t, http.MethodGet, "/{{path}}", http.StatusBadRequest),
+	run: func(t *testing.T, svc *{{domain}}.Client) {
+		resp, err := svc.List{{X}}s(context.Background(), {{domain}}.New{{X}}ListRequest(pagination, {{x}}Sort))
+		if err == nil {
+			t.Fatalf("listing {{x}}s: expected error")
+		}
+		if resp != nil {
+			t.Fatalf("listing {{x}}s: expected nil response")
+		}
+	},
+},
+{
+	name: "search {{x}}s",
+	endpoint: testutil.NewEndpoint(t, http.MethodGet, "/{{path}}/search", http.StatusOK,
+		testutil.WithResponseBody({{x}}ListFixture),
+		testutil.WithExpectedRequestPagination(pagination),
+		testutil.WithExpectedRequestSort({{x}}Sort),
+		testutil.WithExpectedRequestQuery({{x}}Query),
+	),
+	run: func(t *testing.T, svc *{{domain}}.Client) {
+		resp, err := svc.Search{{X}}s(context.Background(), {{domain}}.New{{X}}SearchRequest(pagination, {{x}}Sort, {{x}}Query))
+		if err != nil {
+			t.Fatalf("searching {{x}}s: %v", err)
+		}
+		respJSON, _ := json.Marshal(resp)
+		testutil.AssertJSONEqual(t, {{x}}ListFixture, respJSON)
+	},
+},
+{
+	name:     "search {{x}}s - query error",
+	endpoint: testutil.NewEndpoint(t, http.MethodGet, "/{{path}}/search", http.StatusBadRequest),
+	run: func(t *testing.T, svc *{{domain}}.Client) {
+		resp, err := svc.Search{{X}}s(context.Background(), {{domain}}.New{{X}}SearchRequest(pagination, {{x}}Sort, {{x}}ErrorQuery))
+		if !errors.Is(err, wodify.ErrInvalidQuery) {
+			t.Fatalf("expected error: %v; got: %v", wodify.ErrInvalidQuery, err)
+		}
+		if resp != nil {
+			t.Fatalf("expected nil response")
+		}
+	},
+},
+// For POST/PUT endpoints, add testutil.WithExpectedRequestBody(req) to the success case.

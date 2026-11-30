@@ -1,0 +1,92 @@
+// Template for <domain>/<resource>.go. Modeled on leads/statuses.go and leads/leads.go.
+// Keep only the parts the endpoint needs (e.g. drop Search if the API has no /search route).
+package {{domain}}
+
+import (
+	"context"
+	"net/http"
+
+	"github.com/andrew-hayworth22/wodify-go/internal/query"
+	"github.com/andrew-hayworth22/wodify-go/internal/request"
+	"github.com/andrew-hayworth22/wodify-go/internal/sort"
+	"github.com/andrew-hayworth22/wodify-go/models"
+)
+
+///////////////////////////////////////////////////////////////////////
+// Client methods
+///////////////////////////////////////////////////////////////////////
+
+// List{{X}}s fetches a list of {{x}}s.
+func (c *Client) List{{X}}s(ctx context.Context, req {{X}}ListRequest) (*{{X}}ListResponse, error) {
+	var out {{X}}ListResponse
+	err := c.hc.Do(ctx, http.MethodGet, "/{{path}}", req.ToQuery(), nil, &out)
+	if err != nil {
+		return nil, err
+	}
+	return &out, err
+}
+
+// Search{{X}}s fetches a list of {{x}}s matching the query criteria.
+func (c *Client) Search{{X}}s(ctx context.Context, req {{X}}SearchRequest) (*{{X}}ListResponse, error) {
+	if req.Query != nil {
+		if err := req.Query.Err(); err != nil {
+			return nil, err
+		}
+	}
+	var out {{X}}ListResponse
+	err := c.hc.Do(ctx, http.MethodGet, "/{{path}}/search", req.ToQuery(), nil, &out)
+	if err != nil {
+		return nil, err
+	}
+	return &out, err
+}
+
+///////////////////////////////////////////////////////////////////////
+// Request Types
+///////////////////////////////////////////////////////////////////////
+
+// {{X}}Field represents a field that {{x}}s can be sorted/filtered on.
+type {{X}}Field string
+
+const (
+	// One constant per sortable/queryable field in the spec; the value is the exact API field name.
+	{{X}}FieldID {{X}}Field = "id"
+)
+
+// {{X}}ListRequest represents a request to list {{x}}s.
+type {{X}}ListRequest = request.ListRequest[{{X}}Field]
+
+// New{{X}}ListRequest creates a new {{X}}ListRequest with the given pagination and sort.
+func New{{X}}ListRequest(pagination request.PaginationRequest, sort sort.Sort[{{X}}Field]) {{X}}ListRequest {
+	return {{X}}ListRequest{
+		Page: pagination,
+		Sort: sort,
+	}
+}
+
+// {{X}}SearchRequest represents a request to query {{x}}s.
+type {{X}}SearchRequest = request.SearchRequest[{{X}}Field]
+
+// New{{X}}SearchRequest creates a new {{X}}SearchRequest with the given pagination, sort, and query.
+func New{{X}}SearchRequest(pagination request.PaginationRequest, sort sort.Sort[{{X}}Field], query *query.Builder[{{X}}Field]) {{X}}SearchRequest {
+	return {{X}}SearchRequest{
+		Page:  pagination,
+		Sort:  sort,
+		Query: query,
+	}
+}
+
+// New{{X}}Query creates a new {{x}} query builder.
+func New{{X}}Query() *query.Builder[{{X}}Field] {
+	return query.New[{{X}}Field]()
+}
+
+///////////////////////////////////////////////////////////////////////
+// Response Types
+///////////////////////////////////////////////////////////////////////
+
+// {{X}}ListResponse represents a response to a {{x}} list or search.
+type {{X}}ListResponse struct {
+	{{X}}s     []models.{{X}}            `json:"{{json_key}}"`
+	Pagination models.PaginationResponse `json:"pagination"`
+}
