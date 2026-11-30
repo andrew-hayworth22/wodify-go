@@ -38,90 +38,94 @@ test-customers:
 	go test ./customers -cover
 
 # Examples
+# Loads .env (if present) into the environment of example targets only, so
+# tests never see real credentials.
+RUN_EXAMPLE = set -a; [ ! -f .env ] || . ./.env; set +a; go run
+
 utils-countries:
-	go run ./examples/utils/countries
+	$(RUN_EXAMPLE) ./examples/utils/countries
 
 utils-states:
-	go run ./examples/utils/states
+	$(RUN_EXAMPLE) ./examples/utils/states
 
 utils-days-of-week:
-	go run ./examples/utils/days_of_week
+	$(RUN_EXAMPLE) ./examples/utils/days_of_week
 
 utils-genders:
-	go run ./examples/utils/genders
+	$(RUN_EXAMPLE) ./examples/utils/genders
 
 utils-object-types:
-	go run ./examples/utils/object_types
+	$(RUN_EXAMPLE) ./examples/utils/object_types
 
 utils-units-of-time:
-	go run ./examples/utils/units_of_time
+	$(RUN_EXAMPLE) ./examples/utils/units_of_time
 
 leads-crud:
-	go run ./examples/leads/crud
+	$(RUN_EXAMPLE) ./examples/leads/crud
 
 leads-search:
-	go run ./examples/leads/search
+	$(RUN_EXAMPLE) ./examples/leads/search
 
 leads-convert:
-	go run ./examples/leads/convert
+	$(RUN_EXAMPLE) ./examples/leads/convert
 
 leads-statuses:
-	go run ./examples/leads/statuses
+	$(RUN_EXAMPLE) ./examples/leads/statuses
 
 leads-sources:
-	go run ./examples/leads/sources
+	$(RUN_EXAMPLE) ./examples/leads/sources
 
 leads-tags:
-	go run ./examples/leads/tags
+	$(RUN_EXAMPLE) ./examples/leads/tags
 
 leads-groups:
-	go run ./examples/leads/groups
+	$(RUN_EXAMPLE) ./examples/leads/groups
 
 leads-bookings:
-	go run ./examples/leads/bookings
+	$(RUN_EXAMPLE) ./examples/leads/bookings
 
 leads-class-sign-ins:
-	go run ./examples/leads/class_sign_ins
+	$(RUN_EXAMPLE) ./examples/leads/class_sign_ins
 
 leads-reservations:
-	go run ./examples/leads/reservations
+	$(RUN_EXAMPLE) ./examples/leads/reservations
 
 leads-performance-results:
-	go run ./examples/leads/performance_results
+	$(RUN_EXAMPLE) ./examples/leads/performance_results
 
 
 clients-crud:
-	go run ./examples/clients/crud
+	$(RUN_EXAMPLE) ./examples/clients/crud
 
 clients-search:
-	go run ./examples/clients/search
+	$(RUN_EXAMPLE) ./examples/clients/search
 
 clients-statuses:
-	go run ./examples/clients/statuses
+	$(RUN_EXAMPLE) ./examples/clients/statuses
 
 clients-actions:
-	go run ./examples/clients/actions
+	$(RUN_EXAMPLE) ./examples/clients/actions
 
 clients-groups:
-	go run ./examples/clients/groups
+	$(RUN_EXAMPLE) ./examples/clients/groups
 
 clients-register-links:
-	go run ./examples/clients/register_links
+	$(RUN_EXAMPLE) ./examples/clients/register_links
 
 clients-tags:
-	go run ./examples/clients/tags
+	$(RUN_EXAMPLE) ./examples/clients/tags
 
 clients-reservations:
-	go run ./examples/clients/reservations
+	$(RUN_EXAMPLE) ./examples/clients/reservations
 
 clients-bookings:
-	go run ./examples/clients/bookings
+	$(RUN_EXAMPLE) ./examples/clients/bookings
 
 clients-class-sign-ins:
-	go run ./examples/clients/class_sign_ins
+	$(RUN_EXAMPLE) ./examples/clients/class_sign_ins
 
 customers-locations:
-	go run ./examples/customers/locations
+	$(RUN_EXAMPLE) ./examples/customers/locations
 
 # Profiling
 profile-test:

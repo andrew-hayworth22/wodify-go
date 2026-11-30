@@ -46,7 +46,7 @@ Complete every step, and track progress with a todo list (one item per endpoint 
    - API error → `err != nil` and `resp == nil`
    - for search methods: a query containing `|` → `errors.Is(err, wodify.ErrInvalidQuery)`
 
-6. **Example.** Add `examples/<domain>/<name>/main.go` from `templates/example_main.go.tmpl`, and a `<domain>-<name>` target under `# Examples` in the Makefile. Use the Makefile target name in the example's `Usage:` comment.
+6. **Example.** Add `examples/<domain>/<name>/main.go` from `templates/example_main.go.tmpl`, and a `<domain>-<name>` target under `# Examples` in the Makefile that runs `$(RUN_EXAMPLE) ./examples/<domain>/<name>`. Use the Makefile target name in the example's `Usage:` comment.
 
 7. **Docs.**
    - Follow `docs/updating-readme.md`: README domain section, Examples, Testing and CONTRIBUTING project structure (for a new domain). Add a new domain to the layout table in `docs/architecture.md`.
