@@ -10,7 +10,7 @@
 | `requests.go` | `NewPaginationRequest`, `SortAscending`, `SortDescending` |
 | `version.go` | Re-exports `internal/version.Version` |
 | `models/` | Shared model types (`Lead`, `Client`, `Date`, `DateTime`, …) |
-| `leads/`, `clients/` | Domain packages. `leads` is the reference implementation |
+| `leads/`, `clients/`, `customers/` | Domain packages. `leads` is the reference implementation |
 | `utils/` | Lookup endpoints (countries, states, genders, …) |
 | `internal/httpclient` | HTTP transport, retries, rate limiting, API error parsing |
 | `internal/query` | Generic query builder for `/search` endpoints; rejects reserved characters (`ErrReservedChar`) |

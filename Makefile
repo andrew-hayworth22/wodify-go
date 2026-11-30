@@ -27,6 +27,9 @@ test-leads:
 test-clients:
 	go test ./clients -cover
 
+test-customers:
+	go test ./customers -cover
+
 # Examples
 utils-countries:
 	go run ./examples/utils/countries
@@ -109,6 +112,9 @@ clients-bookings:
 
 clients-class-sign-ins:
 	go run ./examples/clients/class_sign_ins
+
+customers-locations:
+	go run ./examples/customers/locations
 
 # Profiling
 profile-test:

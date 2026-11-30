@@ -1,0 +1,57 @@
+{
+  "locations": [
+    {
+      "id": 11337,
+      "name": "Wodify Fitness Downtown",
+      "street_address_1": "123 Main St",
+      "street_address_2": "Suite 200",
+      "city": "Springfield",
+      "state_id": 40,
+      "state": "Illinois",
+      "zip_code": "62701",
+      "country_id": 50,
+      "country": "United States",
+      "province": "",
+      "website": "https://example.com",
+      "phone_number": "555-867-5309",
+      "email": "downtown@example.com",
+      "show_in_wodifind": true,
+      "wodifind_name": "Wodify Fitness Downtown",
+      "wodifind_description": "Functional fitness in the heart of downtown.",
+      "email_signature": "See you in class!",
+      "enable_email_signature": true,
+      "email_from_label": "Wodify Fitness",
+      "staff_signature": "The Wodify Fitness Team",
+      "abn_number": "",
+      "gst_number": "",
+      "business_type_id": 1,
+      "customer_id": 900,
+      "stripe_terminal_location_id": "tml_123",
+      "time_zone_id": 7,
+      "time_zone": "(UTC-06:00) Central Time (US & Canada)",
+      "time_zone_iana": "America/Chicago",
+      "formatted_address": "123 Main St, Suite 200, Springfield, IL 62701, United States",
+      "location_latitude": 39.7817,
+      "location_longitude": -89.6501,
+      "lead_owner_id": 130,
+      "lead_owner": "Mary Smith",
+      "client_owner_id": 131,
+      "client_owner": "John Smith",
+      "created": {
+        "created_by_id": 1,
+        "created_by": "Admin User",
+        "created_on_datetime": "2024-01-15T10:30:00"
+      },
+      "updated": {
+        "updated_by_id": 2,
+        "updated_by": "Manager User",
+        "updated_on_datetime": "2024-06-01T14:00:00"
+      }
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "page_size": 10,
+    "has_more": false
+  }
+}

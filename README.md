@@ -384,6 +384,17 @@ q := clients.NewReservationQuery().Eq(clients.ReservationFieldStatusID, "1")
 reservations, err := client.Clients.SearchReservations(ctx, id, clients.NewReservationSearchRequest(p, wodify.SortAscending(clients.ReservationFieldID), q))
 ```
 
+## Customers
+
+Customer-level data, including the customer's locations.
+
+```go
+p := wodify.NewPaginationRequest(1, 10)
+
+// List the customer's locations
+locations, err := client.Customers.ListLocations(ctx, customers.NewLocationListRequest(p))
+```
+
 ## Examples
 
 ```sh
@@ -467,6 +478,9 @@ make clients-class-sign-ins
 
 # Listing and searching client class reservations
 make clients-reservations
+
+# Listing customer locations
+make customers-locations
 ```
 
 
@@ -483,6 +497,7 @@ make test-internal
 make test-utils
 make test-leads
 make test-clients
+make test-customers
 ```
 
 ## Profiling
