@@ -1,4 +1,6 @@
 .idea/
 .env
 *.out
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/settings.json
