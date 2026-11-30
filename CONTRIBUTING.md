@@ -8,7 +8,7 @@ wodify-go is a community-maintained Go SDK for the Wodify API. It is not officia
 
 **Prerequisites**
 
-- Go 1.26.2+
+- Go 1.23+
 - A Wodify API key
 
 **Clone and set up**
