@@ -35,7 +35,7 @@ func main() {
 	}
 
 	// Print countries.
-	fmt.Printf("top 10 countries:")
+	fmt.Println("top 10 countries:")
 	for _, country := range countries.Countries {
 		fmt.Printf("%+v\n", country)
 	}

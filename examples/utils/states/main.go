@@ -35,7 +35,7 @@ func main() {
 	}
 
 	// Print states.
-	fmt.Printf("top 10 US states:")
+	fmt.Println("top 10 US states:")
 	for _, state := range states.States {
 		fmt.Printf("%+v\n", state)
 	}
