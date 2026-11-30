@@ -1,0 +1,24 @@
+name: Release check
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  version-matches-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare tag with internal/version.Version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          const="$(sed -n 's/^const Version = "\(.*\)"$/\1/p' internal/version/version.go)"
+          if [ -z "$const" ]; then
+            echo "::error file=internal/version/version.go::could not find 'const Version = \"...\"'"
+            exit 1
+          fi
+          if [ "$tag" != "$const" ]; then
+            echo "::error file=internal/version/version.go::tag $GITHUB_REF_NAME does not match Version \"$const\""
+            exit 1
+          fi
+          echo "tag $GITHUB_REF_NAME matches Version \"$const\""
