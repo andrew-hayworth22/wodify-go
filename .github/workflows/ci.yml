@@ -9,13 +9,18 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go-version: ['1.23', 'stable']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: stable
+          go-version: ${{ matrix.go-version }}
       - run: go test ./... -coverprofile=coverage.out
       - uses: codecov/codecov-action@v4
+        if: matrix.go-version == 'stable'
         with:
           files: coverage.out
           token: ${{ secrets.CODECOV_TOKEN }}
