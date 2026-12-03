@@ -127,6 +127,9 @@ clients-class-sign-ins:
 customers-locations:
 	$(RUN_EXAMPLE) ./examples/customers/locations
 
+customers-employees:
+	$(RUN_EXAMPLE) ./examples/customers/employees
+
 # Profiling
 profile-test:
 	go test $$(go list ./... | grep -v testutil | grep -v /examples) -coverprofile=coverage.out && go tool cover -html=coverage.out

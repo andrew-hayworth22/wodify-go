@@ -118,9 +118,9 @@ Domains with no SDK package aren't broken down per endpoint below. Use the spec 
 | [Get Year in Review](https://docs.wodify.com/reference/get_yearinreview) | — (server-to-server; uses a shared key, not a customer API key) |
 | [Get Custom Fields](https://docs.wodify.com/reference/get_customfields) | — |
 | [Get Custom Fields URL](https://docs.wodify.com/reference/get_customfields_url) | — |
-| [Get Employees](https://docs.wodify.com/reference/get_employees-1) | — |
-| [Get Employee](https://docs.wodify.com/reference/get_employee) | — |
-| [Search Employees](https://docs.wodify.com/reference/search_employees) | — |
+| [Get Employees](https://docs.wodify.com/reference/get_employees-1) | `ListEmployees` |
+| [Get Employee](https://docs.wodify.com/reference/get_employee) | `GetEmployee` |
+| [Search Employees](https://docs.wodify.com/reference/search_employees) | `SearchEmployees` |
 | [Get Locations](https://docs.wodify.com/reference/get_locations-1) | `ListLocations` |
 | [Get Roles](https://docs.wodify.com/reference/get_roles) | — |
 | [Add Roles](https://docs.wodify.com/reference/put_roles) | — |
