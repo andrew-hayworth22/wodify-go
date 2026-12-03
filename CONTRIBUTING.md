@@ -48,7 +48,7 @@ wodify-go/
 ├── models/            # Shared model types (Client, Lead, Date, etc.)
 ├── leads/             # Leads domain (methods, request/response types)
 ├── clients/           # Clients domain
-├── customers/         # Customers domain (locations, …)
+├── customers/         # Customers domain (locations, employees, …)
 ├── utils/             # Utility lookups (countries, genders, timezones, etc.)
 ├── internal/
 │   ├── httpclient/    # HTTP transport, retries, error parsing

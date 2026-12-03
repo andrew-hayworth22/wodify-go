@@ -386,13 +386,29 @@ reservations, err := client.Clients.SearchReservations(ctx, id, clients.NewReser
 
 ## Customers
 
-Customer-level data, including the customer's locations.
+Customer-level data, including the customer's locations and employees.
 
 ```go
 p := wodify.NewPaginationRequest(1, 10)
 
 // List the customer's locations
 locations, err := client.Customers.ListLocations(ctx, customers.NewLocationListRequest(p))
+
+// List the customer's employees, sorted by last name
+employees, err := client.Customers.ListEmployees(ctx, customers.NewEmployeeListRequest(
+    p,
+    wodify.SortAscending(customers.EmployeeFieldLastName),
+))
+
+// Get an employee by ID
+employee, err := client.Customers.GetEmployee(ctx, 12345)
+
+// Search employees whose last name starts with "S"
+employees, err = client.Customers.SearchEmployees(ctx, customers.NewEmployeeSearchRequest(
+    p,
+    wodify.SortAscending(customers.EmployeeFieldLastName),
+    customers.NewEmployeeQuery().StartsWith(customers.EmployeeFieldLastName, "S"),
+))
 ```
 
 ## Examples
@@ -481,6 +497,9 @@ make clients-reservations
 
 # Listing customer locations
 make customers-locations
+
+# Listing, searching and getting customer employees
+make customers-employees
 ```
 
 

@@ -38,6 +38,7 @@ There are **no** `service.go`, `request.go` or `response.go` files. Methods and 
 
 - **Methods:** `Get` fetches one item by ID. `List<X>s` / `Search<X>s` fetch collections. The spec says "Get Locations" for a collection; that becomes `ListLocations`. Actions use the verb (`Deactivate`, `Convert`, `AddTags`).
 - **Fields:** Go names are the spec's JSON names in PascalCase, with initialisms capitalized (`ID`, `URL`, `IANA`, `ABN`). A field holding a display name next to its ID gets a `Name` suffix: `state_id`/`state` → `StateID`/`StateName`, `lead_owner` → `LeadOwnerName`.
+- **`<X>Field` constants:** the API lets you filter (`q`) on every attribute you can sort on, so one `<X>Field` type serves both `sort` and the query builder. Spec pages rarely list these attributes (`sort` is "any snake_cased attribute", `q` is "Search Value"), so add one constant per scalar field in the response (skip arrays and nested objects), as `clients.ClientField` does.
 - **Types:** use the spec's types (`int64` for `int64` IDs, `float64` for `number`). Dates use `models.Date` and timestamps use `models.DateTime`. Embed `models.Created` / `models.Updated` for `created` / `updated` objects.
 - **Where types live:** entities that more than one domain uses go in `models/` (`models.Location`). Request and response wrappers live in the domain package.
 
