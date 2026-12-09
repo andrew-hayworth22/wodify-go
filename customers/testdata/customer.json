@@ -18,7 +18,7 @@
   "email": "hello@ironworksstrength.com",
   "wodify_subdomain": "ironworks",
   "date_format": "MM/DD/YYYY",
-  "user_24_hour_time": false,
+  "use_24_hour_time": false,
   "custom_dictionary_terms": {
     "term_workout": "WOD",
     "term_administrative_fee": "Admin Fee",
