@@ -13,7 +13,7 @@ Every endpoint in the Wodify API spec, and the SDK method that implements it. `�
 | Utils | `utils` | 12 / 16 |
 | Leads | `leads` | 25 / 27 |
 | Clients | `clients` | 26 / 27 |
-| Customers | `customers` | 1 / 11 |
+| Customers | `customers` | 4 / 11 |
 | Documents | — | 0 / 4 |
 | Financials | — | 0 / 11 |
 | Memberships | — | 0 / 56 |
@@ -115,6 +115,7 @@ Domains with no SDK package aren't broken down per endpoint below. Use the spec 
 
 | Spec endpoint | SDK method |
 |---|---|
+| Get Customer (`GET /customers/{id}`; undocumented, not counted in the summary) | `GetCustomer` |
 | [Get Year in Review](https://docs.wodify.com/reference/get_yearinreview) | — (server-to-server; uses a shared key, not a customer API key) |
 | [Get Custom Fields](https://docs.wodify.com/reference/get_customfields) | — |
 | [Get Custom Fields URL](https://docs.wodify.com/reference/get_customfields_url) | — |

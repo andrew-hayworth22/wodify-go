@@ -41,7 +41,7 @@ type Customer struct {
 	// Customer's preferred date format.
 	DateFormat string `json:"date_format"`
 	// Indicates whether the customer uses 24-hour time.
-	Use24HourTime bool `json:"user_24_hour_time"`
+	Use24HourTime bool `json:"use_24_hour_time"`
 	// Customer's custom dictionary terms.
 	CustomDictionaryTerms CustomDictionaryTerms `json:"custom_dictionary_terms"`
 }
