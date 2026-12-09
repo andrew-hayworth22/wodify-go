@@ -45,7 +45,7 @@ wodify-go/
 ├── errors.go          # Sentinel error values
 ├── requests.go        # NewPaginationRequest, SortAscending, SortDescending helpers
 ├── version.go         # SDK version constant
-├── models/            # Shared model types (Client, Lead, Date, etc.)
+├── models/            # Entity and value types (Client, Lead, Date, etc.)
 ├── leads/             # Leads domain (methods, request/response types)
 ├── clients/           # Clients domain
 ├── customers/         # Customers domain (locations, employees, …)

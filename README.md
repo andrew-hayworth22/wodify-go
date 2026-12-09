@@ -495,6 +495,9 @@ make clients-class-sign-ins
 # Listing and searching client class reservations
 make clients-reservations
 
+# Getting the customer's business information
+make customers-customer
+
 # Listing customer locations
 make customers-locations
 
