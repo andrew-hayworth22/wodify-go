@@ -124,6 +124,9 @@ clients-bookings:
 clients-class-sign-ins:
 	$(RUN_EXAMPLE) ./examples/clients/class_sign_ins
 
+customers-customer:
+	$(RUN_EXAMPLE) ./examples/customers/customer
+
 customers-locations:
 	$(RUN_EXAMPLE) ./examples/customers/locations
 

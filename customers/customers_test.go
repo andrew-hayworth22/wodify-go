@@ -17,6 +17,7 @@ func TestClient(t *testing.T) {
 
 	pagination := wodify.NewPaginationRequest(1, 10)
 
+	customerFixture := testutil.MustReadJSONFixture(t, "testdata/customer.json")
 	locationListFixture := testutil.MustReadJSONFixture(t, "testdata/location_list.json")
 	employeeFixture := testutil.MustReadJSONFixture(t, "testdata/employee.json")
 	employeeListFixture := testutil.MustReadJSONFixture(t, "testdata/employee_list.json")
@@ -29,6 +30,33 @@ func TestClient(t *testing.T) {
 		endpoint *testutil.Endpoint
 		run      func(*testing.T, *customers.Client)
 	}{
+		{
+			name: "get customer",
+			endpoint: testutil.NewEndpoint(t, http.MethodGet, "/customers/4821", http.StatusOK,
+				testutil.WithResponseBody(customerFixture),
+			),
+			run: func(t *testing.T, svc *customers.Client) {
+				resp, err := svc.GetCustomer(context.Background(), 4821)
+				if err != nil {
+					t.Fatalf("getting customer: %v", err)
+				}
+				respJSON, _ := json.Marshal(resp)
+				testutil.AssertJSONEqual(t, customerFixture, respJSON)
+			},
+		},
+		{
+			name:     "get customer - error",
+			endpoint: testutil.NewEndpoint(t, http.MethodGet, "/customers/4821", http.StatusNotFound),
+			run: func(t *testing.T, svc *customers.Client) {
+				resp, err := svc.GetCustomer(context.Background(), 4821)
+				if err == nil {
+					t.Fatalf("getting customer: expected error")
+				}
+				if resp != nil {
+					t.Fatalf("getting customer: expected nil response")
+				}
+			},
+		},
 		{
 			name: "list locations",
 			endpoint: testutil.NewEndpoint(t, http.MethodGet, "/customers/locations", http.StatusOK,

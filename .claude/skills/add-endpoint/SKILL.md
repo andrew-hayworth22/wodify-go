@@ -37,7 +37,7 @@ Complete every step, and track progress with a todo list (one item per endpoint 
    - methods under the **Client methods** banner, named per the naming rules (spec "Get Xs" on a collection → `ListXs`)
    - the `<X>Field` type and constants (only if the endpoint takes `sort`/`q`), request aliases or structs, and the constructors under **Request Types**
    - response structs under **Response Types**
-   - entity types shared across domains go in `models/`, not the domain package
+   - entity types (and their nested types) go in `models/<entity>.go`, even if only one domain uses them; `<X>ListItem` rows, request and response wrappers stay in the domain package
    - search methods must check `req.Query.Err()` before calling the API
    - return `nil, err` on error
 
